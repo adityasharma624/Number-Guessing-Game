@@ -1,63 +1,57 @@
-import java.util.Scanner;
 import java.util.Random;
+import java.util.Scanner;
 
-class GameV1 {
-    private int randomNumber;
-    private static final int MAX_ATTEMPTS = 5;
-    private int currentAttempts;
-    private boolean isOver;
-    private boolean isWinner;
+class Game {
+    private int number;
+    private final int MAX_ATTEMPTS = 5;
+    private int numberOfAttempts;
+    private boolean isWinner = false;
 
-
-    GameV1() {
-        this.randomNumber = new Random().nextInt(100) + 1; // 1 to 100
-        this.currentAttempts = 0;
-        this.isOver = false;
-        this.isWinner = false;
+    Game() {
+        Random random = new Random();
+//        this.number = random.nextInt(1, 101);
+        this.number = 50;
+        this.numberOfAttempts = 0;
     }
 
-    void checkGuess(int guess) {
-        currentAttempts++;
+    boolean gameWon() {
+        return isWinner;
+    }
 
-        if (hasAttemptsRemaining()) {
-            isOver = true;
-            isWinner = false;
+    void makeGuess(int guess) {
+        numberOfAttempts++;
+        if (guess == this.number) {
+            isWinner = true;
         }
-
-        if (guess < randomNumber) {
+        else if (guess < this.number) {
             System.out.println("The number is higher");
         }
-        else if (guess > randomNumber) {
-            System.out.println("The number is lower");
-        }
         else {
-            System.out.println("Correct number");
-            this.isWinner = true;
-            this.isOver = true;
+            System.out.println("The number is lower");
         }
     }
 
     boolean hasAttemptsRemaining() {
-        return (this.isOver || this.currentAttempts == this.MAX_ATTEMPTS);
+        return (numberOfAttempts < MAX_ATTEMPTS);
     }
 
     void end() {
-        if (isWinner) {
-            System.out.printf("You made the correct guess in %d attempts!", this.currentAttempts);
+        if (this.isWinner) {
+            System.out.print("You won!");
         }
         else {
-            System.out.print("You are out of chances!");
+            System.out.print("You lose");
         }
     }
 }
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main() {
         Scanner sc = new Scanner(System.in);
-        GameV1 game = new GameV1();
-        while (!game.hasAttemptsRemaining()) {
+        Game game = new Game();
+        while (game.hasAttemptsRemaining() && !game.gameWon()) {
             int guess = sc.nextInt();
-            game.checkGuess(guess);
+            game.makeGuess(guess);
         }
         game.end();
     }
